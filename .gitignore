@@ -1,0 +1,14 @@
+# local editor / assistant settings
+.claude/settings.local.json
+
+# Python
+__pycache__/
+*.pyc
+
+# OS clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# raw downloads used to rebuild data/ (keep them next to the repo, not in it)
+oman3d-raw/

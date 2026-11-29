@@ -1,0 +1,409 @@
+{
+  "updated": "2026-11-25",
+  "note": "Compiled from operator pages, press releases, DCD, Oman Observer, PeeringDB, OpenStreetMap and archived datacentermap.com listings (Oct 2024 to May 2025). All coordinates are generalised to 2 decimal places (~1 km). Facilities marked 'approx' only have a known town, campus or area. 'hub: true' marks telco/colocation sites used for the illustrative backhaul and backbone links.",
+  "datacenters": [
+    {
+      "id": "eqx-mc1", "name": "Equinix MC1 Muscat", "short": "Equinix MC1", "hub": true, "priority": 20,
+      "operator": "Equinix (JV with Omantel)", "type": "Carrier-neutral colocation (IBX)",
+      "town": "Barka", "governorate": "South Al Batinah", "address": "Al Oqda area, Barka",
+      "lat": 23.73, "lon": 57.79, "coordQuality": "exact",
+      "status": "operational", "year": "Opened Oct 2020",
+      "capacity": "2,284 m² (24,585 ft²) colocation · opened with 725 cabinets, room for 2,150+", "capShort": "725+ cabinets",
+      "tier": "ISO 27001/9001/14001/22301/50001 · PCI DSS · SOC 1/2",
+      "description": "Oman's first carrier-neutral data centre, built by Equinix with Omantel at the Barka cable-landing hub.",
+      "features": ["Subsea cables terminate in the building (e.g. the Oman Australia Cable)", "AWS Direct Connect location since March 2023", "Hosts the Equinix Internet Exchange Muscat and Oman-IX", "Direct fibre link to Equinix SN1 in Salalah"],
+      "sources": [
+        { "title": "Equinix: MC1 Muscat data centre", "url": "https://www.equinix.com/data-centers/europe-colocation/oman-colocation/muscat-data-centers/mc1" },
+        { "title": "Equinix & Omantel open MC1 (Oct 2020)", "url": "https://investor.equinix.com/news-events/press-releases/detail/89/equinix-and-omantel-open-new-muscat-data-center" },
+        { "title": "AWS Direct Connect location in Muscat (Mar 2023)", "url": "https://aws.amazon.com/about-aws/whats-new/2023/03/aws-direct-connect-muscat-oman" }
+      ]
+    },
+    {
+      "id": "eqx-sn1", "name": "Equinix SN1 Salalah", "short": "Equinix SN1", "hub": true, "priority": 18,
+      "operator": "Equinix (with Omantel)", "type": "Carrier-neutral colocation (IBX) + cable landing",
+      "town": "Salalah", "governorate": "Dhofar", "address": "Janaif, east Salalah",
+      "lat": 17.03, "lon": 54.26, "coordQuality": "exact",
+      "status": "operational", "year": "Opened Nov 2024",
+      "capacity": "810 m² (8,719 ft²) · 125 racks in phase 1", "capShort": "125 racks (phase 1)",
+      "tier": "ISO 27001/9001/22301 · PCI DSS · SOC 1/2",
+      "description": "Oman's second carrier-neutral data centre. It is linked to MC1 by direct fibre and also works as a subsea cable landing station.",
+      "features": ["Also serves as a subsea cable landing station", "Direct fibre to Equinix MC1", "Covered by 100% renewable energy (Equinix)"],
+      "sources": [
+        { "title": "Equinix: SN1 Salalah data centre", "url": "https://www.equinix.com/data-centers/europe-colocation/oman-colocation/salalah-data-centers/sn1" },
+        { "title": "Equinix & Omantel officially open SN1 (Nov 2024)", "url": "https://newsroom.equinix.com/2024-11-7-Equinix-and-Omantel-Officially-Open-Salalah-SN1,-the-Second-Carrier-Neutral-Data-Center-in-Oman" },
+        { "title": "DCD: Equinix launches Salalah data center", "url": "https://www.datacenterdynamics.com/en/news/equinix-launches-salalah-data-center-in-oman/" }
+      ]
+    },
+    {
+      "id": "otech-kom4", "name": "Otech KOM4 (ex-Oman Data Park)", "short": "Otech KOM4", "hub": true, "priority": 16,
+      "operator": "Otech (formerly Oman Data Park, wholly owned by Omantel)", "type": "Colocation / cloud",
+      "town": "Muscat (Rusayl)", "governorate": "Muscat", "address": "Knowledge Oasis Muscat, Rusayl",
+      "lat": 23.57, "lon": 58.17, "coordQuality": "exact",
+      "status": "operational", "year": "Opened c. 2012",
+      "capacity": "~14,500 ft² white space", "capShort": "Tier III",
+      "tier": "Tier III · PCI DSS · ISO 27001",
+      "description": "Flagship Tier III facility of Otech, at the Knowledge Oasis Muscat technology park. Oman Data Park rebranded as Otech in February 2026.",
+      "features": ["On-site solar: 1.4 MW in phase 1 plus 400 kW in phase 2 (announced Aug 2025)", "Probable host of Oman's first Oracle OCI Dedicated Region (2021), not confirmed"],
+      "sources": [
+        { "title": "datacentermap: KOM4", "url": "https://www.datacentermap.com/oman/muscat/kom-4/" },
+        { "title": "W.Media: Oman Data Park clean-energy plant", "url": "https://w.media/oman-data-park-announces-launch-of-clean-energy-plant-to-power-dcs/" },
+        { "title": "Oman Observer: Oman Data Park", "url": "https://www.omanobserver.om/ampArticle/1111252" }
+      ]
+    },
+    {
+      "id": "otech-wattayah", "name": "Otech Wattayah Data Centre", "short": "Otech Wattayah", "hub": true, "priority": 12,
+      "operator": "Otech (Omantel group)", "type": "Colocation",
+      "town": "Muscat (Wattayah)", "governorate": "Muscat", "address": "Al Wattayah, Muscat",
+      "lat": 23.61, "lon": 58.50, "coordQuality": "exact",
+      "status": "operational", "year": "Opened c. 2012",
+      "capacity": "~12,000 ft²", "capShort": "Tier III",
+      "tier": "Tier III · 2N UPS and cooling",
+      "description": "Shares a site with Omantel's Wattayah Coastal Station interconnection facility.",
+      "features": ["Same site as the Omantel / Zain Omantel International 'WCS' facility"],
+      "sources": [
+        { "title": "datacentermap: Wattaya Coastal Station", "url": "https://www.datacentermap.com/oman/muscat/wattaya-coastal-station/" },
+        { "title": "PeeringDB facility 3523", "url": "https://www.peeringdb.com/fac/3523" }
+      ]
+    },
+    {
+      "id": "otech-duqm", "name": "Otech Duqm Data Centre", "short": "Otech Duqm", "hub": true, "priority": 12,
+      "operator": "Otech (Omantel group)", "type": "Colocation",
+      "town": "Duqm", "governorate": "Al Wusta", "address": "Duqm Special Economic Zone (SEZAD)",
+      "lat": 19.63, "lon": 57.69, "coordQuality": "approx", "coordNote": "Directory pin. Sources disagree on the exact site; another candidate is about 13 km south-west.",
+      "status": "operational", "year": "Opened Feb 2018",
+      "capacity": "not published", "tier": "Tier III (reported)",
+      "description": "Data centre in the Duqm Special Economic Zone, with SEZAD as its anchor tenant.",
+      "features": ["SEZAD is the anchor tenant", "One of Otech's 7 Tier III data centres"],
+      "sources": [
+        { "title": "datacentermap: Duqm Data Center", "url": "https://www.datacentermap.com/oman/muscat/duqm-data-center/" },
+        { "title": "Times of Oman: Oman Data Park opens in Duqm", "url": "https://m.timesofoman.com/article/53465-oman-data-park-opens-in-duqm" },
+        { "title": "Oman Observer: Otech data centres", "url": "https://www.omanobserver.om/ampArticle/1189869" }
+      ]
+    },
+    {
+      "id": "otech-ibri", "name": "Otech Ibri: Oracle OCI Secondary Region", "short": "Otech Ibri · OCI", "hub": true, "priority": 12,
+      "operator": "Otech / Oman Data Park with ITHCA Group and Oracle", "type": "Sovereign cloud region",
+      "town": "Ibri", "governorate": "Ad Dhahirah", "address": "Ibri (site not published)",
+      "lat": 23.24, "lon": 56.51, "coordQuality": "approx", "coordNote": "Town centre. The site is not published.",
+      "status": "operational", "year": "Live Oct 2025",
+      "capacity": "not published",
+      "description": "Secondary Oracle Cloud (OCI) Dedicated Region for government workloads. It mirrors the primary Muscat region and fails over automatically.",
+      "features": ["Oracle OCI Dedicated Region (secondary), 200+ services", "Redundant 10 Gbps links to the primary Muscat region", "Government / sovereign cloud (ITHCA)"],
+      "sources": [
+        { "title": "Zawya: ODP launches OCI secondary region in Ibri", "url": "https://www.zawya.com/en/press-release/companies-news/oman-data-park-launches-oci-secondary-dedicated-region-in-partnership-with-ithca-and-oracle-in-ibri-suqtqnyi" },
+        { "title": "MEA Tech Watch: OCI region in Ibri", "url": "https://meatechwatch.com/2025/10/22/oman-data-park-launches-oci-secondary-dedicated-region-in-ibri-with-ithca-and-oracle/" }
+      ]
+    },
+    {
+      "id": "otech-firq", "name": "Otech Nizwa (Firq) Green Data Centre", "short": "Otech Nizwa", "priority": 6,
+      "operator": "Otech (Omantel group)", "type": "Colocation / cloud",
+      "town": "Nizwa (Firq)", "governorate": "Ad Dakhiliyah", "address": "Firq, Nizwa (site not published)",
+      "lat": 22.88, "lon": 57.53, "coordQuality": "approx", "coordNote": "Neighbourhood centroid.",
+      "status": "under_construction", "statusNote": "Described as 'upcoming' in Aug 2025. No opening has been announced.", "year": "Announced Aug 2025",
+      "capacity": "4.4 MW · 500+ racks · ~350 kW on-site solar", "capShort": "4.4 MW",
+      "description": "Upcoming data centre with solar power built into the design.",
+      "features": ["~350 kW from on-site solar"],
+      "sources": [
+        { "title": "W.Media: Oman Data Park clean-energy plans", "url": "https://w.media/oman-data-park-announces-launch-of-clean-energy-plant-to-power-dcs/" },
+        { "title": "Zawya: first green-energy data centre initiative", "url": "https://www.zawya.com/en/press-release/companies-news/oman-data-park-advances-net-zero-goals-with-the-countrys-first-green-energy-data-center-initiative-sguhqtyk" }
+      ]
+    },
+    {
+      "id": "omantel-tcc", "name": "Omantel TCC, Ruwi", "short": "Omantel TCC", "hub": true, "priority": 9,
+      "operator": "Omantel", "type": "Telco hub / interconnection",
+      "town": "Muscat (Ruwi)", "governorate": "Muscat", "address": "CBD area, Ruwi",
+      "lat": 23.60, "lon": 58.55, "coordQuality": "approx", "coordNote": "Address-level geocode.",
+      "status": "operational", "year": "",
+      "capacity": "not published",
+      "description": "Omantel's Telecommunication Control Center, a data centre and operations hub in Ruwi's business district.",
+      "features": ["Interconnection facility listed on PeeringDB (Zain Omantel International)"],
+      "sources": [
+        { "title": "datacentermap: Omantel TCC", "url": "https://www.datacentermap.com/oman/muscat/omantel-tcc/" },
+        { "title": "PeeringDB facility 3530", "url": "https://www.peeringdb.com/fac/3530" }
+      ]
+    },
+    {
+      "id": "syntys-bawshar", "name": "Ooredoo Bawshar Data Centre", "short": "Ooredoo Bawshar", "hub": true, "priority": 14,
+      "operator": "Ooredoo Oman (listed under Syntys)", "type": "Colocation / cloud",
+      "town": "Muscat (Bawshar)", "governorate": "Muscat", "address": "Ghala hilltop, Bawshar",
+      "lat": 23.54, "lon": 58.39, "coordQuality": "exact",
+      "status": "operational", "year": "Opened Mar 2021",
+      "capacity": "2.5 MW · 300 racks installed (600-rack design) · 7,000 m² building", "capShort": "2.5 MW",
+      "tier": "Tier 3 (Ooredoo)",
+      "description": "Ooredoo's main Muscat data centre, a three-storey building on a hilltop above the flood zone.",
+      "features": ["Two isolated halls (Ooredoo and data2cloud)", "Hilltop site, out of flood risk"],
+      "sources": [
+        { "title": "Ooredoo: data centre open for business (2021)", "url": "https://www.ooredoo.om/en/press-release/ooredoos-most-advanced-data-centre-is-now-open-for-business/" },
+        { "title": "Ooredoo: extended data centre", "url": "https://www.ooredoo.om/en/press-release/ooredoos-launches-new-extended-data-centre/" },
+        { "title": "datacentermap: Ooredoo Bawshar", "url": "https://www.datacentermap.com/oman/muscat/ooredoo-bawshar-data-center/" }
+      ]
+    },
+    {
+      "id": "syntys-sohar-2", "name": "Ooredoo Sohar Data Centre (10 MW)", "short": "Ooredoo Sohar", "hub": true, "priority": 15,
+      "operator": "Ooredoo Oman (listed under Syntys)", "type": "Colocation",
+      "town": "Sohar", "governorate": "North Al Batinah", "address": "Majan Industrial Area, Sohar",
+      "lat": 24.43, "lon": 56.59, "coordQuality": "exact", "coordNote": "Directory pin. The labels for Sohar sites 1 and 2 may be swapped.",
+      "status": "operational", "year": "Opened Nov 2024",
+      "capacity": "10 MW · 1,200 racks", "capShort": "10 MW",
+      "tier": "'Level 3+' (Ooredoo) · Tier III design",
+      "description": "One of the largest operational data centres in Oman. Ground was broken in August 2022.",
+      "features": [],
+      "sources": [
+        { "title": "Ooredoo: new Sohar data centre", "url": "https://www.ooredoo.om/en/press-release/ooredoos-new-data-centre-in-sohar-upgrades-omans-tech-game/" },
+        { "title": "DCD: Ooredoo launches 10MW Sohar data center", "url": "https://www.datacenterdynamics.com/en/news/ooredoo-launches-10mw-sohar-data-center-in-oman" },
+        { "title": "datacentermap: Ooredoo Sohar 2", "url": "https://www.datacentermap.com/oman/sohar/ooredoo-sohar-data-center-2/" }
+      ]
+    },
+    {
+      "id": "syntys-sohar-1", "name": "Ooredoo Sohar Data Centre 1", "short": "Ooredoo Sohar 1", "hub": true, "priority": 8,
+      "operator": "Ooredoo Oman (listed under Syntys)", "type": "Colocation / telco",
+      "town": "Sohar", "governorate": "North Al Batinah", "address": "Majan Industrial Area, Sohar",
+      "lat": 24.44, "lon": 56.60, "coordQuality": "exact",
+      "status": "operational", "statusNote": "Appears only in directory listings. No operator announcement found.", "year": "",
+      "capacity": "not published",
+      "description": "Older Ooredoo facility in Majan Industrial Area.",
+      "features": [],
+      "sources": [
+        { "title": "datacentermap: Ooredoo Sohar 1", "url": "https://www.datacentermap.com/oman/sohar/ooredoo-sohar-data-center-1/" },
+        { "title": "Baxtel: Syntys Sohar 1", "url": "https://baxtel.com/data-center/syntys-sohar-1" }
+      ]
+    },
+    {
+      "id": "syntys-salalah", "name": "Ooredoo Salalah Data Centre & Cable Landing Station", "short": "Ooredoo Salalah", "hub": true, "priority": 14,
+      "operator": "Ooredoo Oman (listed under Syntys)", "type": "Colocation + cable landing",
+      "town": "Salalah", "governorate": "Dhofar", "address": "As Saadah, Salalah",
+      "lat": 17.04, "lon": 54.14, "coordQuality": "exact", "coordNote": "Directory pin from before the August 2025 opening.",
+      "status": "operational", "year": "Opened Aug 2025",
+      "capacity": "125 racks at launch, rising to 500 in phases", "capShort": "125→500 racks",
+      "tier": "'Class 3 compliance' (Ooredoo)",
+      "description": "The first combined data centre and subsea cable landing station in southern Oman. A 2Africa landing was agreed in 2024.",
+      "features": ["2Africa landing agreed (May 2024)", "Cloud, AI and edge hosting, open to other Ooredoo companies"],
+      "sources": [
+        { "title": "W.Media: Ooredoo Salalah DC and cable station", "url": "https://w.media/ooredoo-unveils-new-data-center-and-subsea-cable-station-in-salalah/" },
+        { "title": "Mobile Europe: Ooredoo opens Salalah DC", "url": "https://www.mobileeurope.co.uk/ooredoo-opens-salalah-data-centre-and-cable-landing-station/" },
+        { "title": "datacentermap: Ooredoo Salalah", "url": "https://www.datacentermap.com/oman/salalah/ooredoo-salalah-data-center/" }
+      ]
+    },
+    {
+      "id": "syntys-nizwa", "name": "Ooredoo Nizwa Data Centre", "short": "Ooredoo Nizwa", "hub": true, "priority": 8,
+      "operator": "Ooredoo Oman (listed under Syntys)", "type": "Colocation / telco",
+      "town": "Nizwa", "governorate": "Ad Dakhiliyah", "address": "Al Jinah, Nizwa",
+      "lat": 22.91, "lon": 57.53, "coordQuality": "exact",
+      "status": "operational", "statusNote": "Appears only in a directory listing. No operator announcement found.", "year": "",
+      "capacity": "not published",
+      "description": "Regional Ooredoo facility in Nizwa.",
+      "features": [],
+      "sources": [{ "title": "datacentermap: Ooredoo Nizwa", "url": "https://www.datacentermap.com/oman/new-nizwa/ooredoo-nizwa-data-center/" }]
+    },
+    {
+      "id": "ooredoo-qalhat", "name": "Ooredoo Qalhat Cable Landing Station", "short": "Ooredoo Qalhat", "hub": true, "priority": 9,
+      "operator": "Ooredoo Oman", "type": "Cable landing station / telco",
+      "town": "Qalhat (Sur)", "governorate": "South Ash Sharqiyah", "address": "Qalhat, near Sur",
+      "lat": 22.70, "lon": 59.37, "coordQuality": "exact",
+      "status": "operational", "year": "SeaMeWe-5 landed 2016",
+      "capacity": "not published",
+      "description": "Ooredoo's landing station for the SeaMeWe-5 and Tata TGN-Gulf cables.",
+      "features": ["Landing station for SeaMeWe-5 and Tata TGN-Gulf"],
+      "sources": [
+        { "title": "datacentermap: Ooredoo Qalhat", "url": "https://www.datacentermap.com/oman/sur/ooredoo-qalhat-data-center/" },
+        { "title": "Submarine Networks: Oman landing stations", "url": "https://www.submarinenetworks.com/en/stations/asia/oman" }
+      ]
+    },
+    {
+      "id": "ooredoo-barka", "name": "Ooredoo Barka Data Centre & 2Africa Landing", "short": "Ooredoo Barka", "priority": 6,
+      "operator": "Ooredoo Oman", "type": "Colocation + cable landing",
+      "town": "Barka", "governorate": "South Al Batinah", "address": "Barka (site not published)",
+      "lat": 23.71, "lon": 57.90, "coordQuality": "approx", "coordNote": "Town centre. The site is not published.",
+      "status": "under_construction", "statusNote": "Ground broken Aug 2022, aiming for Aug 2023. No completion has been announced.", "year": "Groundbreaking Aug 2022",
+      "capacity": "500+ racks planned", "capShort": "500+ racks (planned)", "tier": "Tier 3 (planned)",
+      "description": "Part of Ooredoo's three-site build announced in 2022 (Barka, Sohar, Salalah).",
+      "features": ["New 2Africa landing infrastructure (May 2024 deal)"],
+      "sources": [
+        { "title": "Ooredoo: breaks ground on three data centres", "url": "https://www.ooredoo.om/en/press-release/ooredoo-breaks-ground-on-three-new-data-centres/" },
+        { "title": "Zawya: Ooredoo to land 2Africa in Oman", "url": "https://zawya.com/en/press-release/companies-news/ooredoo-to-land-worlds-largest-subsea-cable-system-2africa-comes-to-oman-w4j7xfit" }
+      ]
+    },
+    {
+      "id": "datamount-jebel-akhdar", "name": "Datamount Jebel Akhdar Data Centre", "short": "Datamount Jebel Akhdar", "hub": true, "priority": 11,
+      "operator": "Datamount (Jebal Akhdar Data Center SAOC)", "type": "Colocation / cloud",
+      "town": "Jebel Akhdar", "governorate": "Ad Dakhiliyah", "address": "Al Jabal Al Akhdar (site not published)",
+      "lat": 23.07, "lon": 57.64, "coordQuality": "approx", "coordNote": "Wilayat centre (Saiq). The mountain site is not published.",
+      "status": "operational", "year": "Launched Dec 2018",
+      "capacity": "~9,000 m² floor area · designed for ~1,000 racks", "capShort": "~1,000-rack design",
+      "tier": "Tier III design · ISO 27001",
+      "description": "Mountain data centre sited for its cooler climate. It also serves as a disaster-recovery location.",
+      "features": ["Cooler climate at altitude", "Disaster-recovery role"],
+      "sources": [
+        { "title": "Oman Observer: Datamount Jebel Akhdar DC", "url": "https://www.omanobserver.om/ampArticle/42409" },
+        { "title": "datacentermap: Datamount Jebel Akhdar", "url": "https://www.datacentermap.com/oman/muscat/datamount-jebel-akhdar-dc/" }
+      ]
+    },
+    {
+      "id": "datamount-al-bandar", "name": "Datamount Al Bandar Centre", "short": "Datamount Al Bandar", "hub": true, "priority": 10,
+      "operator": "Datamount", "type": "Colocation / cloud",
+      "town": "Muscat (Seeb)", "governorate": "Muscat", "address": "Al Bandar, Seeb",
+      "lat": 23.58, "lon": 58.20, "coordQuality": "exact",
+      "status": "operational", "statusNote": "Listed as operational. The last press report (Aug 2023) described final testing, and no inauguration has been found.", "year": "Final testing Aug 2023",
+      "capacity": "700+ racks across 3 phases · 5,400 m² building", "capShort": "700+ racks",
+      "tier": "Uptime Tier III / TIA-942 Rated 3 (design)",
+      "description": "Datamount's newest Muscat facility. Tabreed Oman supplies its power and chilled water.",
+      "features": ["Power and chilled water from Tabreed Oman", "AI, cloud and cybersecurity focus"],
+      "sources": [
+        { "title": "Times of Oman: Al Bandar centre in final testing", "url": "https://timesofoman.com/article/135128-datamount-in-the-final-test-stage-of-al-bandar-center-the-largest-and-newest-in-the-sultanate" },
+        { "title": "Developing Telecoms: Datamount third DC", "url": "https://www.developingtelecoms.com/telecom-technology/data-centres-networks/15401-datamount-plots-third-data-centre-in-oman.html" },
+        { "title": "datacentermap: Datamount Al Bandar", "url": "https://www.datacentermap.com/oman/muscat/datamount-al-bandar-dc/" }
+      ]
+    },
+    {
+      "id": "cloud-acropolis-muscat", "name": "Cloud Acropolis Muscat", "short": "Cloud Acropolis", "priority": 7,
+      "operator": "Cloud Acropolis", "type": "Colocation / cloud",
+      "town": "Muscat (Al Ghubra)", "governorate": "Muscat", "address": "North Al Ghubra",
+      "lat": 23.60, "lon": 58.40, "coordQuality": "approx", "coordNote": "Neighbourhood centroid from the published address.",
+      "status": "operational", "statusNote": "Unverified. It is no longer in the Muscat directory, and the company site now lists only Vilnius.", "year": "c. 2016",
+      "capacity": "~150 racks · 2N power and cooling", "capShort": "~150 racks",
+      "description": "Cloud provider operating in a former Ooredoo data centre.",
+      "features": ["Connected to all three Omani operators"],
+      "sources": [
+        { "title": "datacentermap: Cloud Acropolis", "url": "https://www.datacentermap.com/oman/muscat/cloud-acropolis/" },
+        { "title": "Cloud Acropolis", "url": "https://cloudacropolis.com/" }
+      ]
+    },
+    {
+      "id": "cloud-acropolis-nizwa", "name": "Cloud Acropolis Nizwa (DR site)", "short": "Cloud Acropolis DR", "priority": 4,
+      "operator": "Cloud Acropolis", "type": "Disaster recovery / cloud",
+      "town": "Nizwa (Firq)", "governorate": "Ad Dakhiliyah", "address": "Firq, Nizwa",
+      "lat": 22.87, "lon": 57.55, "coordQuality": "exact",
+      "status": "operational", "year": "2021",
+      "capacity": "4 racks", "capShort": "4 racks", "tier": "Rating 2 design · ISO 27001",
+      "description": "Small disaster-recovery site.",
+      "features": [],
+      "sources": [{ "title": "datacentermap: Cloud Acropolis DR Nizwa", "url": "https://www.datacentermap.com/oman/new-nizwa/cloud-acropolis-drha-nizwa/" }]
+    },
+    {
+      "id": "exahertz-sfz", "name": "Afaaq / Exahertz Data Hosting & Mining Centre", "short": "Exahertz SFZ", "priority": 7,
+      "operator": "Afaaq for Advanced Technologies (developer Exahertz International)", "type": "Crypto-mining / HPC hosting",
+      "town": "Salalah (Raysut)", "governorate": "Dhofar", "address": "Salalah Free Zone, Raysut",
+      "lat": 16.98, "lon": 53.99, "coordQuality": "approx", "coordNote": "Raysut industrial area used as a proxy.",
+      "status": "operational", "statusNote": "Pilot as of Aug 2023. Current status is unverified.", "year": "Inaugurated Aug 2023",
+      "capacity": "11 MW pilot · 2,000+ machines (target 15,000) · ~US$370 m", "capShort": "11 MW pilot",
+      "description": "Data-hosting and crypto-mining centre in the Salalah Free Zone.",
+      "features": ["Crypto-mining hosting licensed through MTCIT"],
+      "sources": [
+        { "title": "Oman Observer: US$370m data hosting & mining centre", "url": "https://www.omanobserver.om/article/1141405/business/oman-attracts-370-million-investment-in-new-data-hosting-crypto-mining-centre" },
+        { "title": "DCD: Salalah crypto-mining center opens", "url": "https://datacenterdynamics.com/en/news/370m-data-hosting-and-crypto-mining-center-opens-in-salalah-oman" }
+      ]
+    },
+    {
+      "id": "gdc-dhofar", "name": "Green Data City Mining Hub, Mirbat", "short": "Green Data City", "priority": 7,
+      "operator": "Green Data City (tenants: Alps Blockchain, Phoenix Group)", "type": "Crypto-mining",
+      "town": "Mirbat", "governorate": "Dhofar", "address": "Mirbat area (site not published)",
+      "lat": 16.99, "lon": 54.69, "coordQuality": "approx", "coordNote": "Town centre. The site is not published.",
+      "status": "operational", "statusNote": "Alps' 10 MW phase 1 went live in H1 2024. Phase 2 (toward 150 MW) was under construction as of Apr 2025.", "year": "First farm online 2024",
+      "capacity": "Plan: 200 MW mining (phase 1), then 400 MW hyperscale", "capShort": "10 MW live · 200 MW plan",
+      "description": "Hub holding Oman's first sustainable crypto-mining licence (2022).",
+      "features": ["Oman's first sustainable crypto-mining licence (2022)"],
+      "sources": [
+        { "title": "Oman Observer: Green Data City", "url": "https://www.omanobserver.om/ampArticle/1168542" },
+        { "title": "The National: Phoenix Group & Green Data City", "url": "https://www.thenationalnews.com/business/cryptocurrencies/2023/08/24/uaes-phoenix-group-links-up-with-green-data-city-to-start-300m-crypto-farm-in-oman" }
+      ]
+    },
+    {
+      "id": "gdc-sohar", "name": "Green Data City Sohar Computing Centre", "short": "GDC Sohar", "priority": 3,
+      "operator": "Green Data City (FZC) LLC", "type": "Hosting / mining",
+      "town": "Sohar Freezone", "governorate": "North Al Batinah", "address": "SOHAR Freezone (plot not published)",
+      "lat": 24.47, "lon": 56.56, "coordQuality": "approx", "coordNote": "Freezone centroid (placeholder).",
+      "status": "announced", "statusNote": "Land lease signed Jan 2024. No construction update found.", "year": "Land lease Jan 2024",
+      "capacity": "45,000 m² site · ~20,000 servers · US$210 m", "capShort": "~20,000 servers",
+      "description": "Planned containerised computing centre with immersion and hydro cooling.",
+      "features": ["Immersion and hydro cooling"],
+      "sources": [
+        { "title": "Oman Observer: Green Data City Sohar", "url": "https://www.omanobserver.om/ampArticle/1148887" },
+        { "title": "Times of Oman: Sohar Freezone land lease", "url": "https://timesofoman.com/article/141382-sohar-freezone-signs-land-lease-agreement-with-green-data-city-to-develop-data-computing-center" }
+      ]
+    },
+    {
+      "id": "upa-sohar", "name": "United Projects Achievement Cloud Data Centre", "short": "UPA Cloud DC", "priority": 2,
+      "operator": "United Projects Achievement (FZC) LLC", "type": "Cloud",
+      "town": "Sohar Freezone", "governorate": "North Al Batinah", "address": "SOHAR Freezone (plot not published)",
+      "lat": 24.45, "lon": 56.57, "coordQuality": "approx", "coordNote": "Freezone placeholder, offset from GDC Sohar so both are visible.",
+      "status": "announced", "statusNote": "Lease signed May 2022, aiming for end-2022. No completion reported.", "year": "Lease May 2022",
+      "capacity": "25,000 m² site", "capShort": "25,000 m² site",
+      "description": "Planned AI, big-data and cloud server facility.",
+      "features": [],
+      "sources": [{ "title": "Oman Observer: UPA cloud data centre", "url": "https://www.omanobserver.om/ampArticle/1120013" }]
+    },
+    {
+      "id": "khazaen-kdc", "name": "Khazaen Data Campus", "short": "Khazaen Data Campus", "priority": 5,
+      "operator": "Khazaen Data Center (Al Adrak Group sponsors)", "type": "AI / HPC campus",
+      "town": "Barka (Khazaen Economic City)", "governorate": "South Al Batinah", "address": "Khazaen Economic City",
+      "lat": 23.57, "lon": 57.81, "coordQuality": "approx", "coordNote": "Khazaen Economic City centroid.",
+      "status": "planned", "year": "Announced Nov 2026 · ops Q2 2028",
+      "capacity": "55,000 m² site · 45 MW initially, 100 MW long term · 8 phases", "capShort": "45→100 MW",
+      "tier": "ANSI/TIA-942 Rated 3 · EN 50600 Class 3 (design)",
+      "description": "Planned carrier-neutral AI and HPC campus, built in eight phases.",
+      "features": ["Carrier-neutral AI, HPC and high-density colocation"],
+      "sources": [
+        { "title": "DCD: plans announced for 45MW campus in Oman", "url": "https://www.datacenterdynamics.com/en/news/plans-announced-for-45mw-data-center-campus-in-oman/" },
+        { "title": "Oman Observer: 45MW AI campus at Khazaen", "url": "https://www.omanobserver.om/article/1199389/business/economy/45mw-ai-data-centre-campus-planned-at-khazaen" }
+      ]
+    },
+    {
+      "id": "mubbadrah-salalah", "name": "Salalah AI Data Centre / Green Computing Park", "short": "Salalah AI Park", "priority": 4,
+      "operator": "Mubbadrah Investment-led consortium (Sustopia Capital, Vela Tech, O2 Global Energy)", "type": "AI hyperscale campus",
+      "town": "Salalah", "governorate": "Dhofar", "address": "Salalah (site not disclosed)",
+      "lat": 17.02, "lon": 54.10, "coordQuality": "approx", "coordNote": "Placeholder at the Salalah centroid. The site is not disclosed.",
+      "status": "announced", "year": "Announced Oct 2026",
+      "capacity": "Up to 400 MW · US$3 bn", "capShort": "up to 400 MW",
+      "description": "AI training and inference campus planned with 400 MW of solar plus batteries. Crusoe is a possible customer but has not signed.",
+      "features": ["400 MW solar + battery storage (O2 Global Energy)"],
+      "sources": [
+        { "title": "Oman Observer: Mubbadrah $3bn Salalah AI investment", "url": "https://www.omanobserver.om/article/1198629/business/economy/mubbadrah-details-scope-of-planned-3-bn-salalah-ai-investment" },
+        { "title": "DCD: 400MW hyperscale AI data center in Oman", "url": "https://datacenterdynamics.com/en/news/consortium-to-develop-400mw-hyperscale-ai-data-center-in-oman" }
+      ]
+    },
+    {
+      "id": "yamna-salalah", "name": "Salalah Al Khadra Digital (Yamna)", "short": "Al Khadra Digital", "priority": 3,
+      "operator": "Yamna with MTCIT (IFC as adviser)", "type": "AI hyperscale campus",
+      "town": "Salalah", "governorate": "Dhofar", "address": "Salalah (site not disclosed)",
+      "lat": 17.00, "lon": 54.12, "coordQuality": "approx", "coordNote": "Placeholder near Salalah, offset from the AI Park marker. The site is not disclosed.",
+      "status": "announced", "year": "Framework agreement Oct 2026",
+      "capacity": "Phase 1 above £1 bn (~US$1.3 bn) · MW not disclosed", "capShort": "phase 1 >£1 bn",
+      "description": "Power-and-compute campus tied to Yamna's Dhofar green-hydrogen project.",
+      "features": ["Linked to Yamna's green-hydrogen and renewables project"],
+      "sources": [
+        { "title": "Oman Observer: $1.3bn Al Khadra Digital", "url": "https://www.omanobserver.om/article/1198464/business/economy/13-bn-al-khadra-digital-project-to-bolster-omans-ai-hub-ambitions" },
+        { "title": "Oman Observer: IFC backs Yamna AI data centre", "url": "https://www.omanobserver.om/article/1199455/business/economy/ifc-backs-yamnas-13-bn-ai-data-centre-in-oman" }
+      ]
+    }
+  ],
+  "pipelineNoSite": [
+    {
+      "id": "o-green", "name": "O-Green AI-ready data centre programme", "status": "announced",
+      "operator": "O-Green (Omani state-backed clean-energy platform)", "year": "Announced Sep 2026 · target 2028",
+      "capacity": "200+ MW by 2028 across Oman, Spain and other markets",
+      "sources": [
+        { "title": "Oman Observer: O-Green targets 200 MW", "url": "https://www.omanobserver.om/article/1196097/business/energy/o-green-targets-200-mw-of-ai-ready-data-centre-capacity-by-2028" },
+        { "title": "DCD: O-Green targets 200MW by 2028", "url": "https://www.datacenterdynamics.com/en/news/omans-o-green-targets-200mw-of-data-center-capacity-by-2028/" }
+      ]
+    },
+    {
+      "id": "italy-oman-150mw", "name": "Italy–Oman 150 MW green hyperscale AI data centre", "status": "announced",
+      "operator": "RINA, Vitali, Forte Secur Group, Corpolgia + Omani partner", "year": "JDA signed May 2026",
+      "capacity": "~150 MW",
+      "sources": [
+        { "title": "TradeArabia: Italy-Oman 150 MW project", "url": "https://www.tradearabia.com/News/462644/Italy-Oman-sign-150-MW-green-data-centre-project" },
+        { "title": "Zawya: five firms sign green data centre deal", "url": "https://www.zawya.com/en/economy/gcc/five-firms-sign-deal-to-develop-green-data-centre-in-oman-f5jwczdx" }
+      ]
+    }
+  ],
+  "landingStationOperators": {
+    "Barka, Oman": "Omantel ('Blue City' facility) · Equinix MC1 (Oman Australia Cable, Blue-Raman) · Ooredoo (2Africa, new build)",
+    "Salalah, Oman": "Omantel (G2A; Equinix SN1 also a landing station) · Ooredoo (data centre + landing station, Aug 2025)",
+    "Al Seeb, Oman": "Omantel",
+    "Al Bustan, Oman": "Omantel",
+    "Muscat, Oman": "Omantel",
+    "Qalhat, Oman": "Ooredoo Oman",
+    "Diba, Oman": "Omantel",
+    "Khasab, Oman": "Omantel"
+  }
+}

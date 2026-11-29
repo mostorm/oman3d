@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Oman 3D · Telecom Infrastructure</title>
+  <meta name="description" content="3D map of Oman's cell towers (OpenCelliD via UN Geoportal), data centres, submarine cables and simulated EMF measurements." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23060a14'/%3E%3Ccircle cx='20' cy='20' r='13' fill='none' stroke='%2338bdf8' stroke-width='1.6' opacity='.6'/%3E%3Cpath d='M20 9 L24 31 H16 Z' fill='none' stroke='%23e6ecff' stroke-width='2' stroke-linejoin='round'/%3E%3Ccircle cx='20' cy='8' r='2.6' fill='%2338bdf8'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.css" rel="stylesheet" integrity="sha384-uTttxo/aOKbdE5RlD/SPzSDoDmNvGlUYPjONi2MN/b7c9HPSvW07OIuyP7uL6jxK" crossorigin="anonymous" />
+  <link href="css/app.css" rel="stylesheet" />
+</head>
+<body>
+  <div id="map" aria-label="3D map of Oman"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <!-- Loader -->
+  <div id="loader">
+    <div class="loader-core">
+      <div class="radar"><span></span><span></span><span></span><i></i></div>
+      <div class="loader-title">OMAN<b>3D</b></div>
+      <div class="loader-step" id="loaderStep">Initialising map…</div>
+      <div class="loader-bar"><i id="loaderBar"></i></div>
+    </div>
+  </div>
+
+  <!-- Brand + KPIs -->
+  <header id="brand" class="glass">
+    <div class="brand-row">
+      <svg class="brand-icon" viewBox="0 0 40 40" aria-hidden="true">
+        <defs>
+          <linearGradient id="bg1" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#a78bfa"/></linearGradient>
+        </defs>
+        <circle cx="20" cy="20" r="18" fill="none" stroke="url(#bg1)" stroke-width="1.2" opacity=".5"/>
+        <circle cx="20" cy="20" r="11" fill="none" stroke="url(#bg1)" stroke-width="1.2" opacity=".8"/>
+        <path d="M20 9 L23.5 31 H16.5 Z" fill="none" stroke="#e6ecff" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M17.6 24 H22.4 M18.6 17.5 H21.4" stroke="#e6ecff" stroke-width="1.4"/>
+        <circle cx="20" cy="8" r="2.2" fill="#38bdf8"/>
+        <g class="brand-sweep"><path d="M20 20 L20 2 A18 18 0 0 1 35.6 11 Z" fill="url(#bg1)" opacity=".22"/></g>
+      </svg>
+      <div>
+        <h1>OMAN<span>3D</span></h1>
+        <p class="sub">Telecom infrastructure · cell towers · data centres · EMF</p>
+      </div>
+    </div>
+    <div class="kpis" id="kpis">
+      <button class="kpi" data-solo="towers" title="Show only tower sites"><b id="kSites">–</b><span>tower sites</span></button>
+      <button class="kpi" data-solo="towers" title="Show only tower sites"><b id="kCells">–</b><span>cells observed</span></button>
+      <button class="kpi" data-solo="datacenters" title="Show only data centres"><b id="kDCs">–</b><span>data centres</span></button>
+      <button class="kpi" data-solo="cables" title="Show only subsea cables"><b id="kCables">–</b><span>subsea cables</span></button>
+    </div>
+  </header>
+
+  <!-- "Show only" indicator -->
+  <div id="soloPill" class="glass" role="status"><i></i><span>Showing only <b id="soloName"></b></span><button id="soloClear">Show all layers</button></div>
+
+  <!-- Controls -->
+  <aside id="controls" class="glass" aria-label="Map controls">
+    <button class="collapse" id="controlsToggle" aria-label="Collapse controls" title="Collapse">
+      <svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6" /></svg>
+    </button>
+    <div class="controls-body">
+      <section>
+        <h3>View</h3>
+        <div class="seg" id="segView">
+          <button data-v="models" class="on" title="Every tower as a 3D model of its structure">3D models</button>
+          <button data-v="spikes" title="Columns sized by cells or EMF">Spikes</button>
+          <button data-v="hex" title="Hexagon bins of observed cells">Density</button>
+        </div>
+        <div class="toggles" id="viewToggles" style="margin-top:6px"></div>
+      </section>
+      <section>
+        <h3>Colour by</h3>
+        <div class="seg" id="segColor">
+          <button data-v="operator" class="on">Operator</button>
+          <button data-v="tech">Technology</button>
+          <button data-v="emf">EMF level</button>
+        </div>
+      </section>
+      <section>
+        <h3>Operators</h3>
+        <div class="chips" id="chipsOps"></div>
+      </section>
+      <section>
+        <h3>Technology <small>(in selected year)</small></h3>
+        <div class="chips" id="chipsTech"></div>
+      </section>
+      <section>
+        <h3>Layers <small>“only” isolates one</small></h3>
+        <div class="toggles" id="toggles"></div>
+      </section>
+      <section>
+        <h3>Terrain</h3>
+        <div class="toggles" id="terrainToggles"></div>
+        <div class="seg palette" id="segRelief" aria-label="Terrain colour palette"></div>
+        <h3 class="sub3">Exaggeration <output id="exagOut">1.6×</output></h3>
+        <input type="range" id="exag" min="1" max="3" step="0.1" value="1.6" aria-label="Terrain exaggeration" />
+      </section>
+    </div>
+  </aside>
+
+  <!-- Search -->
+  <div id="search" class="glass">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="searchInput" type="search" placeholder="Search tower ID, town, wilayat, data centre, cable…" autocomplete="off" spellcheck="false" />
+    <kbd>/</kbd>
+    <ul id="searchResults" role="listbox"></ul>
+  </div>
+
+  <!-- Toolbar -->
+  <div id="toolbar">
+    <button class="tb glass" id="btnTour" title="Cinematic tour"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><span>Tour</span></button>
+    <button class="tb glass" id="btnInsights" title="National insights"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg><span>Insights</span></button>
+    <button class="tb glass icon" id="btnReset" title="Reset view"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/></svg></button>
+    <button class="tb glass icon" id="btnAbout" title="About the data"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></button>
+  </div>
+
+  <!-- Detail / insights panel -->
+  <aside id="detail" class="glass" aria-live="polite">
+    <button class="close" id="detailClose" aria-label="Close panel"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div id="detailBody"></div>
+  </aside>
+
+  <!-- Timeline -->
+  <div id="timeline" class="glass">
+    <button id="play" class="play" aria-label="Play timeline"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+    <div class="tl-main">
+      <div class="tl-head">
+        <span class="tl-label">EMF audit year</span>
+        <span class="tl-stat" id="tlStat"></span>
+      </div>
+      <div class="tl-track">
+        <canvas id="spark" height="34"></canvas>
+        <input type="range" id="year" min="2015" max="2025" step="1" value="2025" aria-label="Year" />
+        <div class="tl-ticks" id="ticks"></div>
+      </div>
+    </div>
+    <div class="tl-year" id="yearOut">2025</div>
+  </div>
+
+  <!-- Legend -->
+  <div id="legend" class="glass"></div>
+
+  <!-- Wilayat HUD -->
+  <div id="hud" class="glass"></div>
+
+  <!-- Tour caption -->
+  <div id="caption"><div class="cap-kicker"></div><div class="cap-title"></div><div class="cap-text"></div></div>
+
+  <!-- About -->
+  <dialog id="about" class="glass">
+    <button class="close" id="aboutClose" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div id="aboutBody"></div>
+  </dialog>
+
+  <script src="https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.js" integrity="sha384-5+cfbwT0iiub6VsQAdn6yz16nr6sDiQoHx6tm4O8OVYXHYOxcffFmCJBL0dgdvGp" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/deck.gl@9.4.1/dist.min.js" integrity="sha384-MgmfghaFhzRlOya+lTLbCWa1NESjFsHp55UTFgT7doYqkH8cvOGK/V8+5SyeryGb" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js" integrity="sha384-jb8JQMbMoBUzgWatfe6COACi2ljcDdZQ2OxczGA3bGNeWe+6DChMTBJemed7ZnvJ" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/maplibre-contour@0.1.1/dist/index.min.js" integrity="sha384-f2gK0HoDkM64k6ZBnbv6ZuvMzDqPOwrfTaIU9iv2BN7CWHyyTQJkPC9AoRNuuV39" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/pmtiles@4.5.0/dist/pmtiles.js" integrity="sha384-pbKNZbDshUsLnZMIVsn/t+j3xEY9PGfuX5Z22l5rcy/obXz3EwaMx1F5d9sRsJMn" crossorigin="anonymous"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
